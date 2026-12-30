@@ -744,7 +744,7 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <script>
 window.SW_TRACK = { page: "rosa-social-workers-guide", slug: "rosacamachomsw.com/social-workers" };
 </script>
-<script src="/assets/track.js?v=swtrack3"></script>
+<script src="/assets/track.js?v=swtrack4"></script>
 <script src="/assets/checkout.js?v=v6"></script>
 
 <script>
@@ -765,26 +765,41 @@ window.SW_TRACK = { page: "rosa-social-workers-guide", slug: "rosacamachomsw.com
   var done = document.querySelector("[data-kit-done]");
   var status = form.querySelector(".kit-status");
   var btn = form.querySelector("button[type=submit]");
+  var busy = false;
+  var completed = false;
+  var sendKit = null;
+  function isTest(){
+    try {
+      var q = new URLSearchParams(location.search);
+      return q.get("test") === "1" || q.get("selftest") === "1";
+    } catch(e){ return false; }
+  }
   function one(s){ return String(s || "").replace(/[\r\n]+/g, " ").trim(); }
   function unlock(first){
+    if (completed) return;
+    completed = true;
+    busy = false;
+    form.removeAttribute("aria-busy");
+    status.textContent = "";
     form.hidden = true;
     done.hidden = false;
     if (first) done.querySelector("[data-kit-first]").textContent = ", " + first;
-    try { localStorage.setItem("rosaKitUnlocked", "1"); } catch(e){}
+    if (!isTest()) { try { localStorage.setItem("rosaKitUnlocked", "1"); } catch(e){} }
     done.scrollIntoView({behavior:"smooth", block:"center"});
+    track("kit-lead");
   }
-  try { if (localStorage.getItem("rosaKitUnlocked") === "1") { form.hidden = true; done.hidden = false; } } catch(e){}
+  try { if (!isTest() && localStorage.getItem("rosaKitUnlocked") === "1") { form.hidden = true; done.hidden = false; } } catch(e){}
   form.addEventListener("submit", function(e){
     e.preventDefault();
+    if (busy || completed || form.hidden) return;
     if (form.elements.website && form.elements.website.value) return;
     var name = one(form.elements.name.value), email = one(form.elements.email.value);
     if (!name || !email) { status.textContent = "Please enter your first name and email."; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = "Please enter a working email address."; form.elements.email.focus(); return; }
     status.textContent = "";
-    var first = name.split(" ")[0];
-    var finish = function(){ unlock(first); track("kit-lead"); };
-    if (typeof window.swTalk !== "function") { finish(); return; }
+    busy = true;
     btn.disabled = true; btn.textContent = "Sending\u2026";
+    form.setAttribute("aria-busy", "true");
     var lines = [
       "ROSA SW KIT REQUEST",
       "Tag: rosa-sw-kit",
@@ -793,11 +808,36 @@ window.SW_TRACK = { page: "rosa-social-workers-guide", slug: "rosacamachomsw.com
       "Kit: The Florida Social Work Job Search Kit (PDF)",
       "Source: " + location.host + location.pathname
     ];
-    var timer = new Promise(function(res){ setTimeout(function(){ res({timeout:true}); }, 9000); });
-    Promise.race([window.swTalk({ from: name.slice(0, 50) + " (rosa-sw-kit)", text: lines.join("\n") }), timer]).then(function(){
-      finish();
+    var request;
+    try {
+      if (!sendKit) {
+        if (typeof window.swLeadSender !== "function") throw new Error("unavailable");
+        sendKit = window.swLeadSender(function(opts){
+          if (busy || completed) return;
+          var currentName = one(form.elements.name.value), currentEmail = one(form.elements.email.value);
+          if (opts.entryKey === JSON.stringify([currentName, currentEmail])) unlock(currentName.split(" ")[0]);
+        });
+      }
+      request = sendKit({
+        from: name.slice(0, 50) + " (rosa-sw-kit)",
+        text: lines.join("\n"),
+        entryKey: JSON.stringify([name, email])
+      });
+    } catch(err){ request = Promise.reject(err); }
+    Promise.resolve(request).then(function(r){
+      if (!r || r.ok !== true) throw new Error("send unconfirmed");
+      unlock(name.split(" ")[0]);
     }).catch(function(){
-      finish();
+      if (completed) return;
+      busy = false;
+      form.removeAttribute("aria-busy");
+      btn.disabled = false; btn.textContent = "Try again";
+      status.textContent = "Sorry, we couldn't confirm that your request was sent. Your details are still here. Please try again, or call or text Rosa at ";
+      var contactLink = document.createElement("a");
+      contactLink.href = "tel:+15853621958";
+      contactLink.textContent = "(585) 362-1958";
+      status.appendChild(contactLink);
+      status.appendChild(document.createTextNode("."));
     });
   });
 })();

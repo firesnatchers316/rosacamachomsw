@@ -213,4 +213,119 @@
       });
     });
   };
+
+  /**
+   * Lead-magnet submissions: require a readable confirmation from the receiver.
+   * Keep unanswered requests so a retry does not create a second lead.
+   */
+  window.swLeadSender = function (onLateConfirmed) {
+    var records = [];
+    function newId() {
+      try {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      } catch (e) {}
+      return "lead-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12);
+    }
+    function start(rec, opts) {
+      var attempt = { state: "pending", timeouts: 0 };
+      rec.attempt = attempt;
+      var text = String(opts.text || "").trim();
+      attempt.promise = Promise.resolve().then(function () {
+        var page = String(PAGE || "").toLowerCase().trim();
+        if (!URL || !page || !text) throw new Error("unavailable");
+        var payload = {
+          action: "talk",
+          page: page,
+          slug: SLUG || "",
+          from: String(opts.from || "").trim(),
+          text: text.slice(0, 3900) + "\nRequest ID: " + rec.id,
+          requestId: rec.id,
+          sentAt: new Date().toISOString(),
+          device: deviceId(),
+          ua: uaFamily(),
+          deviceType: deviceType(),
+          test: isTest()
+        };
+        return fetch(URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          mode: "cors",
+          credentials: "omit",
+          redirect: "follow"
+        });
+      }).then(function (r) {
+        if (!r || !r.ok || r.type === "opaque" || r.type === "opaqueredirect") {
+          throw new Error("send failed");
+        }
+        return r.json();
+      }).then(function (j) {
+        if (!j || j.ok !== true || j.error || j.timeout || j.skipped) {
+          throw new Error("send unconfirmed");
+        }
+        attempt.state = "confirmed";
+        rec.confirmed = j;
+        if (typeof onLateConfirmed === "function") {
+          try { onLateConfirmed(opts); } catch (e) {}
+        }
+        return j;
+      }).catch(function (e) {
+        if (attempt.state !== "confirmed") attempt.state = "failed";
+        throw e;
+      });
+      return attempt;
+    }
+
+    return function (opts) {
+      var key = JSON.stringify([opts.from, opts.text]);
+      var rec = null;
+      for (var i = 0; i < records.length; i++) {
+        if (records[i].key === key) { rec = records[i]; break; }
+      }
+      if (!rec) {
+        rec = { key: key, id: newId(), attempt: null, confirmed: null };
+        records.push(rec);
+      }
+      if (rec.confirmed) return Promise.resolve(rec.confirmed);
+      return new Promise(function (resolve, reject) {
+        var finished = false;
+        var timer = setTimeout(function () {
+          if (finished) return;
+          finished = true;
+          if (rec.attempt && rec.attempt.state === "pending") rec.attempt.timeouts++;
+          reject(new Error("timeout"));
+        }, 15000);
+        function success(j) {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          resolve(j);
+        }
+        function failure(e) {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          reject(e);
+        }
+        var a = rec.attempt;
+        var reused = false;
+        if (!a || a.state === "failed" || (a.state === "pending" && a.timeouts >= 2)) {
+          a = start(rec, opts);
+        } else {
+          reused = true;
+        }
+        a.promise.then(success, function (e) {
+          if (finished) return;
+          if (rec.confirmed) { success(rec.confirmed); return; }
+          if (reused) {
+            reused = false;
+            start(rec, opts).promise.then(success, failure);
+          } else {
+            failure(e);
+          }
+        });
+      });
+    };
+  };
+
 })();
