@@ -246,6 +246,63 @@ footer a{color:var(--brass-lt);text-decoration:none}
 .licensure-box .licensure-source{margin:0;font-size:.88rem;line-height:1.6}
 .licensure-box a{color:var(--green);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--brass)}
 @media (min-width:800px){.licensure-box{padding:1.8rem 2rem}}
+
+/* lead magnet kit */
+.kit{background:var(--ivory2);border-bottom:1px solid var(--rule);padding:3.4rem 0;overflow:hidden}
+.kit-grid{display:grid;gap:2.4rem;align-items:center}
+.kit-cover{margin:0;justify-self:center;position:relative;width:min(100%,340px)}
+.kit-cover img{width:100%;box-shadow:0 34px 60px -28px rgba(27,36,34,.55),0 0 0 1px rgba(154,116,64,.35);transform:rotate(-1.5deg)}
+.kit-cover .free{position:absolute;z-index:2;top:10px;right:-12px;background:var(--brass);color:#fff;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:.45rem .75rem;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)}
+.kit h2{font-size:2.6rem;margin:0 0 1rem}
+.kit h2 em{font-style:italic;color:var(--brass);font-weight:400}
+.kit .sub{font-size:1.08rem;color:var(--ink2);max-width:36rem}
+.kit-list{list-style:none;margin:1.2rem 0 1.4rem;padding:0;display:grid;gap:0}
+.kit-list li{position:relative;padding:.5rem 0 .5rem 1.9rem;border-top:1px solid var(--rule);color:var(--ink2);font-size:.98rem}
+.kit-list li:last-child{border-bottom:1px solid var(--rule)}
+.kit-list li:before{content:"";position:absolute;left:.15rem;top:1.02rem;width:.55rem;height:.3rem;border-left:2px solid var(--brass);border-bottom:2px solid var(--brass);transform:rotate(-45deg)}
+.kit-list b{font-weight:600;color:var(--ink)}
+.kit-form{background:var(--paper);border-top:3px solid var(--brass-lt);padding:1.5rem 1.4rem 1.3rem;box-shadow:0 24px 50px -34px rgba(27,36,34,.45);max-width:36rem}
+.kit-form .ft{font-family:var(--serif);font-size:1.55rem;line-height:1.1;margin:0 0 .9rem}
+.kit-fields{display:grid;gap:0 1.2rem}
+.kit-form .btn{width:100%;margin-top:.4rem}
+.kit-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.kit-status{font-size:.88rem;margin:.7rem 0 0;color:#8a3b2a}
+.kit-status:empty{display:none}
+.kit-privacy{font-size:.78rem;color:var(--muted);margin:.7rem 0 0;line-height:1.5}
+.kit-alt{font-size:.9rem;color:var(--ink2);margin:.9rem 0 0}
+.kit-alt a{font-weight:500;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--brass)}
+.kit-done{background:var(--paper);border-top:3px solid var(--brass-lt);padding:1.6rem 1.4rem;max-width:36rem}
+.kit-done h3{font-size:1.9rem;margin:0 0 .6rem}
+.kit-done .btn{margin-top:.4rem}
+.kit-done[hidden],.kit-form[hidden]{display:none}
+@media (min-width:700px){.kit-fields{grid-template-columns:1fr 1.3fr}}
+@media (min-width:900px){.kit{padding:5rem 0}.kit-grid{grid-template-columns:.78fr 1.22fr;gap:4.5rem}.kit-cover{width:100%;max-width:380px}.kit h2{font-size:3.6rem}}
+
+.why{padding:3.2rem 0 .6rem}
+.why .wrap{max-width:860px}
+.why-grid{display:grid;gap:1.2rem}
+.why-card{background:var(--paper);border:1px solid var(--rule);padding:1.5rem 1.4rem}
+.why-card h3{font-size:1.7rem;margin:0 0 .6rem}
+.why-card p{color:var(--ink2);margin:0 0 .8rem}
+.why-card p:last-child{margin:0}
+.why-card a{font-weight:500;text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--brass)}
+@media (min-width:800px){.why-grid{grid-template-columns:1fr 1fr;gap:1.4rem}.why{padding:4.2rem 0 1rem}}
+
+.kit-end{background:var(--green);color:var(--ivory);padding:4rem 0;position:relative;overflow:hidden}
+.kit-end:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 10% 100%,rgba(201,164,110,.16),transparent 60%);pointer-events:none}
+.kit-end .wrap{position:relative}
+.kit-end-grid{display:grid;gap:2.4rem;align-items:center}
+.kit-end h2{font-size:2.6rem;margin:0 0 1rem}
+.kit-end h2 em{font-style:italic;color:var(--brass-lt);font-weight:400}
+.kit-end p{color:rgba(245,240,231,.86)}
+.kit-end .kit-list li{color:rgba(245,240,231,.86);border-color:var(--rule-dk)}
+.kit-end .kit-list b{color:var(--ivory)}
+.kit-end .kit-cover{width:min(70%,260px)}
+.kit-end .actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.kit-end .kit-alt{color:rgba(245,240,231,.8)}
+.kit-end .kit-alt a{color:var(--brass-lt)}
+@media (min-width:900px){.kit-end{padding:5.5rem 0}.kit-end-grid{grid-template-columns:1.25fr .75fr;gap:4rem}.kit-end h2{font-size:3.5rem}.kit-end .kit-cover{width:100%;max-width:320px}}
+
 </style>
 </head>
 <body>
@@ -270,8 +327,48 @@ footer a{color:var(--brass-lt);text-decoration:none}
 </div>
 </section>
 
+
+<section class="kit" id="kit">
+<div class="wrap kit-grid">
+<figure class="kit-cover reveal">
+<span class="free">Free PDF</span>
+<img src="/kit/kit-cover.jpg" srcset="/kit/kit-cover-440.jpg 440w, /kit/kit-cover.jpg 935w" sizes="(max-width:899px) 340px, 380px" width="935" height="1210" alt="Cover of The Florida Social Work Job Search Kit by Rosa Camacho-Graham, MSW">
+</figure>
+<div class="reveal">
+<p class="kicker">Free download &middot; 10-page PDF</p>
+<h2>Never miss another <em>recruiter reply.</em></h2>
+<p class="sub">Get <b>The Florida Social Work Job Search Kit</b>: the hiring checklist, the costs, the follow-up timeline, and four reply scripts from my own search for social work jobs in Florida, so you can follow up fast and give yourself the best chance at the interview.</p>
+<ul class="kit-list">
+<li><b>The follow-up timeline:</b> what to send the day you apply, when they write, and when you haven't heard back.</li>
+<li><b>Four copy-and-paste reply scripts:</b> a thank-you after applying, a polite check-in, a reply to an interview invite, and a thank-you after the interview.</li>
+<li><b>A job-search inbox setup:</b> labels, filters for LinkedIn and Indeed, and phone alerts, so employer replies reach you.</li>
+<li><b>The hiring paperwork checklist:</b> background check, fingerprinting, lab work, and CPR (about $90 for me), plus what to ask about before you pay.</li>
+<li><b>Where to look with a BSW or an MSW,</b> the Florida steps if you're licensed in another state (with links to the Florida Board), and what PRN work is really like.</li>
+</ul>
+<form class="kit-form" id="kitForm" data-kit-form novalidate>
+<p class="ft">Where should I send your kit?</p>
+<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="kit-fields">
+<div class="field"><label for="kitName">First name</label><input id="kitName" name="name" autocomplete="given-name" required></div>
+<div class="field"><label for="kitEmail">Email</label><input id="kitEmail" name="email" type="email" autocomplete="email" required></div>
+</div>
+<button class="btn" type="submit">Send me the free kit</button>
+<p class="kit-status" role="status" aria-live="polite"></p>
+<p class="kit-privacy">Free. Your kit appears on this page as soon as you send the form. Your name and email go to Rosa's team so we can send the kit and follow up. No spam, ever.</p>
+</form>
+<div class="kit-done" data-kit-done hidden>
+<h3>Your kit is ready.</h3>
+<p>Thank you<span data-kit-first></span>. Download it below, and start with the follow-up timeline on page 4.</p>
+<a class="btn" href="/kit/florida-social-work-job-search-kit.pdf" download="Florida-Social-Work-Job-Search-Kit.pdf" data-kit-download>Download the kit (PDF)</a>
+</div>
+<p class="kit-alt">Prefer to text? <a href="sms:+15853621958?&amp;body=KIT" data-kit-sms>Text KIT to Rosa at (585) 362-1958</a>.</p>
+</div>
+</div>
+</section>
+
 <nav class="toc" aria-label="Guide sections"><div class="wrap">
 <ol>
+<li><a href="#kit">Free kit</a></li>
 <li><a href="#where">Where the jobs are</a></li>
 <li><a href="#follow-up">Follow up</a></li>
 <li><a href="#hiring">Hiring and costs</a></li>
@@ -304,6 +401,24 @@ footer a{color:var(--brass-lt);text-decoration:none}
 <div class="note-box"><p>If you take one thing from my search, take this: apply, then follow up. Don't wait and hope.</p></div>
 <p class="follow-offer">That's why I now offer <a href="#inbox-setup">job-search inbox setup</a>, so you can catch recruiter emails and reply while the opportunity is still fresh.</p>
 </section>
+
+</div></main>
+
+<section class="why" id="why-kit"><div class="wrap why-grid">
+<div class="why-card reveal">
+<h3>&ldquo;I already apply on LinkedIn.&rdquo;</h3>
+<p>So did I. Almost every job I applied to was on LinkedIn. Applying wasn't the part I dropped. Following up was.</p>
+<p>Recruiters were sending emails, and I saw them, but I didn't answer quickly. The kit doesn't ask you to stop using LinkedIn or Indeed. It gives you the follow-up to do after you apply, with the scripts ready to send.</p>
+</div>
+<div class="why-card reveal">
+<h3>Why start now?</h3>
+<p>Every day a recruiter's email sits unanswered, it can look like you're not interested, even when you are.</p>
+<p>And once an offer comes, clearance took weeks for me before I could start training. Knowing the steps, the costs, and the follow-ups ahead of time means fewer surprises. The kit is free, so there's nothing to lose by taking a look.</p>
+<p><a href="#kit">Get the free kit</a></p>
+</div>
+</div></section>
+
+<main class="guide"><div class="wrap">
 
 <section class="block" id="hiring">
 <span class="stepno">03</span>
@@ -425,6 +540,27 @@ footer a{color:var(--brass-lt);text-decoration:none}
 <p class="fine">Call or text (585) 362-1958, or email Camacho0167@gmail.com. Say whether you want coaching, a r&eacute;sum&eacute; and LinkedIn review, job-search inbox setup, or a combination.</p>
 </div></section>
 
+
+<section class="kit-end" id="get-kit"><div class="wrap kit-end-grid">
+<div class="reveal">
+<p class="kicker" style="color:var(--brass-lt)">Free download</p>
+<h2>Apply, then follow up. <em>Start with the kit.</em></h2>
+<p>You just read what I learned. The kit puts it in your hands: the timeline, the four scripts, the inbox setup, the hiring checklist, and the Florida steps, ready to use on your next application.</p>
+<ul class="kit-list">
+<li><b>Three steps:</b> enter your first name and email, download the PDF, and send your first follow-up today.</li>
+<li><b>Nothing to lose:</b> it's free, and it works alongside the job sites you already use.</li>
+</ul>
+<div class="actions">
+<a class="btn light" href="#kit" data-kit-jump>Get the free kit <span class="arrow">&rarr;</span></a>
+</div>
+<p class="kit-alt">Prefer to text? <a href="sms:+15853621958?&amp;body=KIT" data-kit-sms>Text KIT to Rosa at (585) 362-1958</a>.</p>
+</div>
+<figure class="kit-cover reveal">
+<img src="/kit/kit-cover-440.jpg" width="440" height="569" loading="lazy" alt="Cover of The Florida Social Work Job Search Kit">
+</figure>
+</div></section>
+
+
 <footer><div class="wrap">
 <p>This guide shares my own job-search experience. It is general information, not legal advice. Confirm current Florida licensing rules with the state.</p>
 <p>&copy; 2026 Rosa Camacho-Graham &middot; <a href="/">rosacamachomsw.com</a> &middot; <a href="https://eldercaresarasota.com/">eldercaresarasota.com</a></p>
@@ -448,5 +584,56 @@ window.SW_TRACK = { page: "rosa-social-workers-guide", slug: "rosacamachomsw.com
   }
 })();
 </script>
+
+<script>
+(function(){
+  var PDF = "/kit/florida-social-work-job-search-kit.pdf";
+  function track(ev){ try { if (typeof window.swTrack === "function") window.swTrack(ev).catch(function(){}); } catch(e){} }
+  document.querySelectorAll("[data-kit-download]").forEach(function(a){ a.addEventListener("click", function(){ track("kit-download"); }); });
+  document.querySelectorAll("[data-kit-sms]").forEach(function(a){ a.addEventListener("click", function(){ track("kit-text-rosa"); }); });
+  document.querySelectorAll("[data-kit-jump]").forEach(function(a){ a.addEventListener("click", function(){ track("kit-cta-click"); }); });
+  var form = document.getElementById("kitForm");
+  if (!form) return;
+  var done = document.querySelector("[data-kit-done]");
+  var status = form.querySelector(".kit-status");
+  var btn = form.querySelector("button[type=submit]");
+  function one(s){ return String(s || "").replace(/[\r\n]+/g, " ").trim(); }
+  function unlock(first){
+    form.hidden = true;
+    done.hidden = false;
+    if (first) done.querySelector("[data-kit-first]").textContent = ", " + first;
+    try { localStorage.setItem("rosaKitUnlocked", "1"); } catch(e){}
+    done.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  try { if (localStorage.getItem("rosaKitUnlocked") === "1") { form.hidden = true; done.hidden = false; } } catch(e){}
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (form.elements.website && form.elements.website.value) return;
+    var name = one(form.elements.name.value), email = one(form.elements.email.value);
+    if (!name || !email) { status.textContent = "Please enter your first name and email."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = "Please enter a working email address."; form.elements.email.focus(); return; }
+    status.textContent = "";
+    var first = name.split(" ")[0];
+    var finish = function(){ unlock(first); track("kit-lead"); };
+    if (typeof window.swTalk !== "function") { finish(); return; }
+    btn.disabled = true; btn.textContent = "Sending\u2026";
+    var lines = [
+      "ROSA SW KIT REQUEST",
+      "Tag: rosa-sw-kit",
+      "Name: " + name,
+      "Email: " + email,
+      "Kit: The Florida Social Work Job Search Kit (PDF)",
+      "Source: " + location.host + location.pathname
+    ];
+    var timer = new Promise(function(res){ setTimeout(function(){ res({timeout:true}); }, 9000); });
+    Promise.race([window.swTalk({ from: name.slice(0, 50) + " (rosa-sw-kit)", text: lines.join("\n") }), timer]).then(function(){
+      finish();
+    }).catch(function(){
+      finish();
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
