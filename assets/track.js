@@ -140,6 +140,15 @@
    * already used for page-open beacons. No additional URL or key.
    * Returns a promise of { ok, id, test, status } when readable.
    */
+  // Load visitor tracking (GA4, click events, first-source capture) from this site.
+  try {
+    var an = document.createElement("script");
+    an.src = "/assets/analytics.js?v=1";
+    an.async = false;
+    an.setAttribute("data-site-analytics", "1");
+    (document.head || document.documentElement).appendChild(an);
+  } catch (e) {}
+
   window.swTrack = function (event) {
     if (!URL || !PAGE) return Promise.resolve({ ok: false, skipped: true });
     var name = String(event || "").toLowerCase().trim();
