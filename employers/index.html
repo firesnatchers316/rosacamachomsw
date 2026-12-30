@@ -588,7 +588,7 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <script>
 window.SW_TRACK = { page: "rosa-employers", slug: "rosacamachomsw.com/employers" };
 </script>
-<script src="/assets/track.js?v=swtrack3"></script>
+<script src="/assets/track.js?v=swtrack4"></script>
 <script>
 (function(){
   var form = document.getElementById("empForm");
@@ -596,35 +596,85 @@ window.SW_TRACK = { page: "rosa-employers", slug: "rosacamachomsw.com/employers"
   var done = document.getElementById("empDone");
   var status = form.querySelector(".kit-status");
   var btn = form.querySelector("button[type=submit]");
+  var busy = false;
+  var completed = false;
+  var sendInquiry = null;
   function one(s){ return String(s || "").replace(/[\r\n]+/g, " ").trim(); }
+  function values(){
+    var f = form.elements;
+    return {
+      org: one(f.organization.value),
+      name: one(f.name.value),
+      email: one(f.email.value),
+      phone: one(f.phone.value),
+      roles: one(f.roles.value),
+      msg: String(f.message.value || "").trim()
+    };
+  }
+  function finish(name){
+    if (completed) return;
+    completed = true;
+    busy = false;
+    form.removeAttribute("aria-busy");
+    status.textContent = "";
+    form.hidden = true;
+    done.hidden = false;
+    done.querySelector("[data-emp-first]").textContent = ", " + name.split(" ")[0];
+    done.scrollIntoView({behavior:"smooth", block:"center"});
+  }
   form.addEventListener("submit", function(e){
     e.preventDefault();
+    if (busy || completed || form.hidden) return;
     if (form.elements.website && form.elements.website.value) return;
-    var org = one(form.elements.organization.value), name = one(form.elements.name.value), email = one(form.elements.email.value);
-    var phone = one(form.elements.phone.value), roles = one(form.elements.roles.value), msg = String(form.elements.message.value || "").trim();
-    if (!org || !name || !email) { status.textContent = "Please enter your organization, name and email."; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = "Please enter a working email address."; form.elements.email.focus(); return; }
+    var v = values();
+    if (!v.org || !v.name || !v.email) { status.textContent = "Please enter your organization, name and email."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) { status.textContent = "Please enter a working email address."; form.elements.email.focus(); return; }
     status.textContent = "";
-    var finish = function(){
-      form.hidden = true; done.hidden = false;
-      done.querySelector("[data-emp-first]").textContent = ", " + name.split(" ")[0];
-      done.scrollIntoView({behavior:"smooth", block:"center"});
-    };
-    if (typeof window.swTalk !== "function") { finish(); return; }
-    btn.disabled = true; btn.textContent = "Sending\u2026";
+    busy = true;
+    btn.disabled = true; btn.textContent = "Sending...";
+    form.setAttribute("aria-busy", "true");
     var lines = [
       "ROSA EMPLOYER INQUIRY",
       "Tag: rosa-employer",
-      "Organization: " + org,
-      "Name: " + name,
-      "Email: " + email,
-      "Phone: " + (phone || "-"),
-      "Roles hiring: " + (roles || "-"),
-      "Message: " + (msg || "-"),
+      "Organization: " + v.org,
+      "Name: " + v.name,
+      "Email: " + v.email,
+      "Phone: " + (v.phone || "-"),
+      "Roles hiring: " + (v.roles || "-"),
+      "Message: " + (v.msg || "-"),
       "Source: " + location.host + location.pathname
     ];
-    var timer = new Promise(function(res){ setTimeout(function(){ res({timeout:true}); }, 9000); });
-    Promise.race([window.swTalk({ from: (org + " / " + name).slice(0, 50) + " (rosa-employer)", text: lines.join("\n") }), timer]).then(finish, finish);
+    var request;
+    try {
+      if (!sendInquiry) {
+        if (typeof window.swLeadSender !== "function") throw new Error("unavailable");
+        sendInquiry = window.swLeadSender(function(opts){
+          if (busy || completed) return;
+          var current = values();
+          if (opts.entryKey === JSON.stringify(current)) finish(current.name);
+        });
+      }
+      request = sendInquiry({
+        from: (v.org + " / " + v.name).slice(0, 50) + " (rosa-employer)",
+        text: lines.join("\n"),
+        entryKey: JSON.stringify(v)
+      });
+    } catch(err){ request = Promise.reject(err); }
+    Promise.resolve(request).then(function(r){
+      if (!r || r.ok !== true) throw new Error("send unconfirmed");
+      finish(v.name);
+    }).catch(function(){
+      if (completed) return;
+      busy = false;
+      form.removeAttribute("aria-busy");
+      btn.disabled = false; btn.textContent = "Try again";
+      status.textContent = "Sorry, we couldn't confirm that your inquiry was sent. Your details are still here. Please try again, or call or text Rosa at ";
+      var contactLink = document.createElement("a");
+      contactLink.href = "tel:+15853621958";
+      contactLink.textContent = "(585) 362-1958";
+      status.appendChild(contactLink);
+      status.appendChild(document.createTextNode("."));
+    });
   });
 })();
 </script>
