@@ -381,6 +381,24 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 </script>
 <noscript><style>.reveal,.reveal-img{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <style>.ec-domain{text-transform:none!important;font-variant:normal;letter-spacing:.01em}</style>
+
+<style id="rosa-voices-css">
+/* Rotating testimonials, matched to ElderCareSarasota.com #voices */
+.voices{position:relative;background:var(--plum);color:var(--bone);padding:4.5rem 0 5rem;text-align:center;overflow:hidden}
+.voices .kicker{justify-content:center;color:var(--persimmon-lt)}
+.voices .voices-note{margin:.2rem auto 0;max-width:34em;color:rgba(241,236,230,.72);font-size:1rem;line-height:1.55}
+.voice-stage{position:relative;display:grid;margin-top:1.4rem;min-height:15rem}
+.voice{grid-area:1/1;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.voice.on{opacity:1}
+.voice blockquote{margin:0 auto;max-width:18em;font-family:var(--display);font-style:italic;font-weight:400;font-size:1.7rem;line-height:1.24;color:#fbf4ea}
+.voice cite{display:block;margin-top:1.5rem;font-style:normal;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--persimmon-lt);font-weight:500}
+.voices .voices-cta{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+@media (min-width:900px){.voices{padding:6.5rem 0 7rem}.voice-stage{min-height:17rem}.voice blockquote{font-size:3.15rem;max-width:20em}}
+@media (prefers-reduced-motion:reduce){.voice{transition:none}}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem 1.4rem;align-items:center;margin:1.6rem 0 .4rem}
+.hero-actions .txtlink{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-decoration:none;border-bottom:1px solid var(--persimmon);padding-bottom:.2rem;color:var(--bone)}
+.pain-voice{font-family:var(--display);font-style:italic;font-size:1.25rem;line-height:1.3;color:var(--plum);margin:0 0 .6rem}
+</style>
 </head>
 <body>
 <script>document.body.classList.add('js')</script>
@@ -462,14 +480,14 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <div class="txt reveal d1">
 <span class="idx">02</span>
 <span class="tag">For social workers &middot; mentoring</span>
-<h3>Moving your social work career to Florida?</h3>
+<h3>Applying, and hearing nothing back?</h3>
 <p>After decades of practice in New York, I have lived in Florida for five years, since January 2022, in the Venice, Bradenton and Sarasota area, where I learned firsthand what Florida employers and the Florida licensing system expect. My guide shares the playbook I wish I'd had.</p>
 <ul>
 <li>What Florida employers expect that nobody tells you</li>
 <li>BSW and MSW paths, and the Florida steps for out-of-state licenses</li>
 <li>Job-search coaching, r&eacute;sum&eacute; and LinkedIn review, and inbox setup</li>
 </ul>
-<a class="go" href="/social-workers/">Read the Florida playbook <span class="arrow">&rarr;</span></a>
+<a class="go" href="/social-workers/">Get help with your search <span class="arrow">&rarr;</span></a>
 </div>
 </article>
 </div></section>
@@ -517,11 +535,11 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <section class="sw sec" id="social-workers"><div class="wrap sw-grid">
 <div class="copy reveal">
 <p class="kicker">For social workers</p>
-<h2>Moving your social work career to Florida? <em>Here's the playbook I wish I'd had.</em></h2>
+<h2>Tired of applying and hearing nothing back? <em>Get a 30-year social worker beside you.</em></h2>
 <p>I brought more than 30 years of social work from New York to Florida, where I have lived for five years, in the Venice, Bradenton and Sarasota area. Along the way, I learned what Florida employers look for, how quickly hiring moves online, and how the Florida licensing path works for social workers coming from another state.</p>
 <p>This guide lays it out plainly: where the jobs are, how to follow up, what hiring asks of you, the BSW and MSW paths, the Florida steps for an out-of-state license, and what PRN work is really like.</p>
 <p class="sig">Rosa Camacho-Graham, MSW</p>
-<p style="margin-top:1.6rem"><a class="btn light" href="/social-workers/">Read the playbook <span class="arrow">&rarr;</span></a></p>
+<p style="margin-top:1.6rem"><a class="btn light" href="/social-workers/">See how I can help your search <span class="arrow">&rarr;</span></a></p>
 <div class="kit-teaser">
 <img src="/kit/kit-cover-440.jpg" width="440" height="569" loading="lazy" alt="Cover of The Florida Social Work Job Search Kit">
 <div>
@@ -571,7 +589,7 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <section class="emp-home sec" id="employers"><div class="wrap emp-grid">
 <div class="reveal">
 <p class="kicker">For employers</p>
-<h2>Open social work roles? <em>Meet candidates who are ready.</em></h2>
+<h2>Still trying to fill that social work role? <em>Meet candidates who are screened and prepared.</em></h2>
 <p>Social work roles that sit open cost your team coverage, overtime and continuity of care. Slow hiring and turnover keep the cycle going.</p>
 <p>I'm a feeder source of pre-screened, prepared social work candidates for hospices, home health agencies, hospitals and agencies in Sarasota, Manatee and Tampa Bay. I know what these roles ask for, because I've done the work.</p>
 <p class="emp-never">Candidates never pay placement fees.</p>
@@ -586,6 +604,17 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <div class="emp-opt"><h3>Sponsored spot on the weekly job list</h3><span class="ep">From $99 per role</span><p>Put your opening in front of social workers actively searching in Sarasota, Bradenton and Tampa.</p></div>
 </div>
 </div></section>
+
+
+<section class="voices" id="voices" data-rosa-voices aria-label="What families and colleagues say about Rosa">
+<div class="wrap">
+<p class="kicker">In their words</p>
+<p class="voices-note">What families and colleagues have said about working with Rosa.</p>
+<div class="voice-stage" id="voiceStage" aria-live="off"></div>
+<noscript><p class="voices-note">&ldquo;Her level of care far exceeds what the job calls for.&rdquo; &mdash; Care team colleague</p></noscript>
+<div class="voices-cta"><a class="btn persimmon" href="/social-workers/">For social workers</a><a class="btn light" href="/employers/">For employers</a></div>
+</div>
+</section>
 
 <section class="closing"><div class="wrap reveal">
 <p class="kicker">Get in touch</p>
@@ -766,5 +795,6 @@ window.SW_TRACK = { page: "rosa-professional-hub", slug: "rosacamachomsw.com" };
   }
 })();
 </script>
+<script src="/assets/rosa-voices.js?v=1"></script>
 </body>
 </html>

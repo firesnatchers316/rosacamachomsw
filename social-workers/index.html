@@ -352,6 +352,24 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 </script>
 <noscript><style>.reveal,.reveal-img{opacity:1!important;transform:none!important;clip-path:none!important}</style></noscript>
 <style>.ec-domain{text-transform:none!important;font-variant:normal;letter-spacing:.01em}</style>
+
+<style id="rosa-voices-css">
+/* Rotating testimonials, matched to ElderCareSarasota.com #voices */
+.voices{position:relative;background:var(--plum);color:var(--bone);padding:4.5rem 0 5rem;text-align:center;overflow:hidden}
+.voices .kicker{justify-content:center;color:var(--persimmon-lt)}
+.voices .voices-note{margin:.2rem auto 0;max-width:34em;color:rgba(241,236,230,.72);font-size:1rem;line-height:1.55}
+.voice-stage{position:relative;display:grid;margin-top:1.4rem;min-height:15rem}
+.voice{grid-area:1/1;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.voice.on{opacity:1}
+.voice blockquote{margin:0 auto;max-width:18em;font-family:var(--display);font-style:italic;font-weight:400;font-size:1.7rem;line-height:1.24;color:#fbf4ea}
+.voice cite{display:block;margin-top:1.5rem;font-style:normal;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--persimmon-lt);font-weight:500}
+.voices .voices-cta{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+@media (min-width:900px){.voices{padding:6.5rem 0 7rem}.voice-stage{min-height:17rem}.voice blockquote{font-size:3.15rem;max-width:20em}}
+@media (prefers-reduced-motion:reduce){.voice{transition:none}}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem 1.4rem;align-items:center;margin:1.6rem 0 .4rem}
+.hero-actions .txtlink{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;text-decoration:none;border-bottom:1px solid var(--persimmon);padding-bottom:.2rem;color:var(--bone)}
+.pain-voice{font-family:var(--display);font-style:italic;font-size:1.25rem;line-height:1.3;color:var(--plum);margin:0 0 .6rem}
+</style>
 </head>
 <body>
 <script>document.body.classList.add('js')</script>
@@ -371,9 +389,15 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <div class="wrap">
 <div class="gh-copy reveal">
 <p class="issue"><span>For social workers</span><span>New York &rarr; Florida</span></p>
-<h1>Moving your social work career to Florida? <em>Here's the playbook I wish I'd had.</em></h1>
+<h1>Tired of applying and hearing nothing back? <em>Walk into your Florida job search with a 30-year social worker beside you.</em></h1>
+<p class="lead">You tailor the r&eacute;sum&eacute;. You hit submit. Then silence. Or you land the interview, and still don't get the offer.</p>
+<p class="lead">Often it isn't your experience. It's what happens after you apply, and what Florida employers expect that nobody tells you.</p>
 <p class="lead">I'm Rosa Camacho-Graham, MSW, a Medical Social Worker with more than 30 years in healthcare and social services. I was a Medical Social Worker at Rochester General, and I have lived in Florida for five years, since January 2022, in the Venice, Bradenton and Sarasota area. Along the way, I learned firsthand what Florida employers and the Florida licensing system expect.</p>
-<p class="lead">This guide shares what Florida employers expect that nobody tells you: where the jobs are, how fast hiring moves online, what to have ready after an offer, and how to follow up so you hear back.</p>
+<p class="lead">I'll help you find the right openings, follow up so recruiters hear from you, and prepare for the interview, so you give yourself the best chance of hearing back, interviewing well and getting hired.</p>
+<div class="hero-actions">
+<a class="btn persimmon" href="#kit" data-kit-jump>Get the free kit <span class="arrow">&rarr;</span></a>
+<a class="txtlink" href="#pricing">See coaching and pricing</a>
+</div>
 <p class="by">Rosa Camacho-Graham, MSW<small>Medical Social Worker, Lifetime Care Home Care &amp; Hospice<br>Crisis Intervention Counselor, Rochester Police Department</small></p>
 <p class="by" id="rosa-community">She also serves in multiple community initiatives through Bayside Community Church.</p>
 </div>
@@ -390,7 +414,7 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 </figure>
 <div class="reveal">
 <p class="kicker">Free download &middot; 10-page PDF</p>
-<h2>Never miss another <em>recruiter reply.</em></h2>
+<h2>Stop letting recruiter replies <em>slip by.</em></h2>
 <p class="sub">Get <b>The Florida Social Work Job Search Kit</b>: the hiring checklist, the costs, the follow-up timeline, and four reply scripts from a social worker who brought a 30-year career from New York to Florida, so you can follow up fast and give yourself the best chance at the interview.</p>
 <ul class="kit-list">
 <li><b>The follow-up timeline:</b> what to send the day you apply, when they write, and when you haven't heard back.</li>
@@ -554,7 +578,7 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <section class="jobteaser" id="job-list"><div class="wrap">
 <div class="reveal">
 <p class="kicker">Florida Social Work Job List &middot; Sarasota, Bradenton, Tampa</p>
-<h2>Stop scrolling job boards. <em>See who's hiring social workers this week.</em></h2>
+<h2>Stop scrolling job boards for hours. <em>See who's hiring social workers this week.</em></h2>
 <p class="intro">Every week I pull current social work openings across Sarasota, Manatee and Tampa Bay into one list, with the employer, the link to apply, and what the posting asks for. Here's a preview from this week's list.</p>
 </div>
 <div class="job-cards">
@@ -573,16 +597,16 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 
 <section class="offers" id="offers"><div class="wrap">
 <p class="kicker" style="color:var(--brass-lt)">Work with Rosa</p>
-<h2>Want help with your own search?</h2>
-<p class="intro">If you want a second set of eyes, or someone to walk the search with you, tell me where you are and what you're looking for.</p>
+<h2>Applying for weeks <em>and still no offer?</em></h2>
+<p class="intro">You don't have to figure out Florida hiring alone. Tell me where you are and what you're looking for, and we'll find what's stalling your search.</p>
 <div class="offer-grid">
 <article class="offer">
 <h3>Job-search coaching for social workers</h3>
-<p>We'll look at where you're applying, how you're following up, and what to have ready for hiring, so you can move faster and avoid the stalls that catch experienced social workers off guard in a new state.</p>
+<p>Sending applications and getting no replies? We'll look at where you're applying, how you're following up, and what to have ready for hiring, so you can move faster and avoid the stalls that catch experienced social workers off guard in a new state.</p>
 </article>
 <article class="offer">
 <h3>R&eacute;sum&eacute; and LinkedIn review</h3>
-<p>I'll review your r&eacute;sum&eacute; and LinkedIn profile and tell you what to strengthen, so your experience is easy to see and easier to follow up on.</p>
+<p>Years of experience, and your r&eacute;sum&eacute; still isn't getting calls? I'll review your r&eacute;sum&eacute; and LinkedIn profile and tell you what to strengthen, so your experience is easy to see and easier to follow up on.</p>
 </article>
 <article class="offer offer-inbox" id="inbox-setup">
 <h3>Job-search inbox setup</h3>
@@ -622,7 +646,7 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <section class="pricing" id="pricing"><div class="wrap">
 <div class="reveal">
 <p class="founding">Founding pricing, first 10 clients</p>
-<h2>Pick the help you need. <em>Move your Florida search forward.</em></h2>
+<h2>Pick the help you need <em>to start hearing back.</em></h2>
 <p class="intro">Start free, then add the support that fits where you are: a weekly job list, a search that's set up right, interview practice, or someone walking beside you until you're hired.</p>
 </div>
 <div class="price-grid">
@@ -661,7 +685,7 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <h3>Interview Prep</h3>
 <p class="pp">$97<small>per session</small></p>
 <p class="pp2">or 3 sessions for $247</p>
-<p>Practice the questions Florida employers ask, and walk in ready to show the depth of your experience.</p>
+<p>Getting interviews that don't turn into offers? Practice the questions Florida employers ask, and walk in ready to show the depth of your experience.</p>
 <ul><li>Mock interview with feedback</li><li>Answers built around your background</li><li>What to ask them</li></ul>
 <div class="btnrow"><a class="btn sm" href="sms:+15853621958" data-checkout="interview1" data-label="Book 1 session, $97">Book 1 session, $97</a><a class="btn line sm" href="sms:+15853621958" data-checkout="interview3" data-label="Book 3 sessions, $247">Book 3 sessions, $247</a></div>
 </article>
@@ -712,6 +736,17 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 </div>
 <p class="price-note">Founding pricing is for the first 10 clients. Questions? Call or text Rosa at <a href="tel:+15853621958">(585) 362-1958</a> or email <a href="mailto:rosa@rosacamachomsw.com">rosa@rosacamachomsw.com</a>.</p>
 </div></section>
+
+
+<section class="voices" id="voices" data-rosa-voices aria-label="What families and colleagues say about Rosa">
+<div class="wrap">
+<p class="kicker">In their words</p>
+<p class="voices-note">What families and colleagues have said about working with Rosa.</p>
+<div class="voice-stage" id="voiceStage" aria-live="off"></div>
+<noscript><p class="voices-note">&ldquo;Her level of care far exceeds what the job calls for.&rdquo; &mdash; Care team colleague</p></noscript>
+<div class="voices-cta"><a class="btn persimmon" href="#kit" data-kit-jump>Get the free kit <span class="arrow">&rarr;</span></a><a class="btn light" href="#pricing">See coaching and pricing</a></div>
+</div>
+</section>
 
 <section class="kit-end" id="get-kit"><div class="wrap kit-end-grid">
 <div class="reveal">
@@ -957,5 +992,6 @@ window.SW_TRACK = { page: "rosa-social-workers-guide", slug: "rosacamachomsw.com
   }
 })();
 </script>
+<script src="/assets/rosa-voices.js?v=1"></script>
 </body>
 </html>
