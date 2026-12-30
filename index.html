@@ -270,6 +270,106 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
  .hero-cap b{font-size:2.2rem;margin-bottom:.2rem}
  .hero-cap .yrs{max-width:48%}
 }
+
+/* ===== v6 shared: pricing, job list, employers ===== */
+.founding{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--persimmon);color:var(--persimmon);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:.45rem .85rem;margin:0 0 1.2rem}
+.founding:before{content:"";width:7px;height:7px;background:var(--persimmon);transform:rotate(45deg);flex:none}
+.dark .founding,.pricing.dark .founding,.emp-home .founding{color:var(--persimmon-lt);border-color:var(--persimmon-lt)}
+.dark .founding:before,.emp-home .founding:before{background:var(--persimmon-lt)}
+.price-grid{display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:2.4rem}
+.pcard{background:var(--paper);padding:1.8rem 1.5rem 1.7rem;display:flex;flex-direction:column;position:relative;min-width:0}
+.pcard .pn{font-family:var(--display);font-style:italic;color:var(--persimmon);font-size:1.1rem}
+.pcard h3{font-size:1.75rem;line-height:1.08;margin:.35rem 0 .8rem}
+.pcard .pp{font-family:var(--display);font-size:2.5rem;line-height:1;margin:.2rem 0 .2rem;color:var(--ink)}
+.pcard .pp small{font-family:var(--sans);font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin-left:.25rem}
+.pcard .pp2{font-size:.92rem;color:var(--ink2);margin:0 0 .6rem}
+.pcard p{color:var(--ink2);font-size:.98rem}
+.pcard ul{list-style:none;margin:.2rem 0 1.4rem;padding:0}
+.pcard li{padding:.45rem 0;border-bottom:1px solid var(--rule);display:flex;gap:.8rem;align-items:baseline;font-size:.95rem;color:var(--ink2)}
+.pcard li:before{content:"";width:6px;height:6px;flex:none;background:var(--persimmon);transform:rotate(45deg) translateY(-1px)}
+.pcard .btn{margin-top:auto;align-self:flex-start;max-width:100%}
+.pcard.feature{background:var(--plum);color:var(--bone);border-top:3px solid var(--persimmon)}
+.pcard.feature h3,.pcard.feature .pp{color:var(--bone)}
+.pcard.feature p,.pcard.feature li,.pcard.feature .pp2{color:rgba(241,236,230,.84)}
+.pcard.feature li{border-color:var(--rule-dk)}
+.pcard.feature .pn,.pcard.feature li:before{color:var(--persimmon-lt)}
+.pcard.feature li:before{background:var(--persimmon-lt)}
+.pcard .save{position:absolute;top:1.2rem;right:1.2rem;background:var(--persimmon);color:#fff;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:.3rem .6rem}
+.price-note{font-size:.86rem;color:var(--muted);margin:1.4rem 0 0;max-width:60em}
+@media (min-width:700px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.price-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* concierge flagship */
+.concierge{margin-top:1px;background:var(--ink);color:var(--bone);position:relative;overflow:hidden;border:1px solid var(--ink)}
+.concierge:before{content:"FL";position:absolute;right:-.05em;top:-.22em;font-family:var(--display);font-style:italic;font-size:clamp(9rem,24vw,20rem);line-height:1;color:rgba(241,236,230,.045);pointer-events:none}
+.conc-grid{display:grid;gap:2.2rem;padding:2.4rem 1.5rem 2.6rem;position:relative}
+.concierge .flag{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--persimmon-lt);margin:0 0 1rem}
+.concierge h3{font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1;margin:0 0 1.1rem}
+.concierge h3 em{color:var(--persimmon-lt)}
+.concierge p{color:rgba(241,236,230,.84)}
+.conc-price{font-family:var(--display);font-size:clamp(3rem,6vw,4.6rem);line-height:1;margin:.4rem 0 .3rem}
+.conc-price small{display:block;font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,236,230,.66);margin-top:.6rem}
+.conc-steps{list-style:none;margin:0 0 1.4rem;padding:0;counter-reset:c;border-top:1px solid var(--rule-dk)}
+.conc-steps li{counter-increment:c;display:grid;grid-template-columns:2.4rem 1fr;gap:.6rem;padding:.75rem 0;border-bottom:1px solid var(--rule-dk);color:rgba(241,236,230,.88)}
+.conc-steps li:before{content:counter(c,decimal-leading-zero);font-family:var(--display);font-style:italic;color:var(--persimmon-lt)}
+.conc-promise{border-left:2px solid var(--persimmon);padding-left:1rem;font-size:.92rem}
+.conc-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+@media (min-width:900px){.conc-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4rem;padding:4rem 3.4rem}.conc-left{position:sticky;top:110px;align-self:start}}
+
+/* job list teaser */
+.jobteaser{background:var(--bone2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:3.6rem 0}
+.jobteaser h2{font-size:clamp(2.2rem,4.4vw,3.6rem);margin-bottom:.9rem}
+.jobteaser h2 em{color:var(--persimmon)}
+.jobteaser .intro{color:var(--ink2);max-width:38em}
+.job-cards{display:grid;gap:1rem;margin:2.2rem 0 2rem}
+.jcard{background:var(--paper);border:1px solid var(--rule);border-left:3px solid var(--persimmon);padding:1.2rem 1.2rem 1.1rem;display:grid;gap:.35rem;min-width:0;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.jcard:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(29,18,38,.45)}
+.jcard .jt{font-family:var(--display);font-size:1.45rem;line-height:1.12}
+.jcard .jm{font-size:.9rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.3rem .9rem}
+.jcard .je{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--persimmon);display:flex;align-items:center;gap:.5rem;margin-top:.3rem}
+.jcard .je:before{content:"";width:14px;height:9px;border:1px solid currentColor;border-radius:2px;flex:none;background:linear-gradient(currentColor,currentColor) center/6px 1px no-repeat}
+.job-cta{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center}
+.job-cta .jn{font-size:.9rem;color:var(--muted);max-width:30em;margin:0}
+@media (min-width:700px){.job-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.job-cards{grid-template-columns:repeat(5,minmax(0,1fr))}.jcard .jt{font-size:1.35rem}}
+
+/* hub pricing teaser */
+.price-teaser{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.pt-grid{display:grid;gap:2.4rem}
+.price-teaser h2{font-size:clamp(2.3rem,4.6vw,4rem);margin-bottom:1.2rem}
+.price-teaser h2 em{color:var(--persimmon)}
+.price-teaser p{color:var(--ink2);max-width:34em}
+.pt-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.pt-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:baseline;padding:.95rem 0;border-bottom:1px solid var(--rule)}
+.pt-list b{font-family:var(--display);font-weight:400;font-size:1.35rem;line-height:1.15}
+.pt-list span{font-family:var(--display);font-size:1.35rem;white-space:nowrap;color:var(--persimmon)}
+.pt-list li.flag b:after{content:"Flagship";display:inline-block;margin-left:.6rem;font-family:var(--sans);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#fff;background:var(--persimmon);padding:.2rem .45rem;vertical-align:middle}
+.pt-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+@media (min-width:900px){.pt-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5rem;align-items:start}.pt-list b,.pt-list span{font-size:1.55rem}}
+
+/* employers (home section + page) */
+.emp-home{background:var(--plum);color:var(--bone);position:relative;overflow:hidden}
+.emp-home .kicker{color:var(--persimmon-lt)}
+.emp-home h2{font-size:clamp(2.3rem,4.8vw,4.2rem);margin-bottom:1.3rem}
+.emp-home h2 em{color:var(--persimmon-lt)}
+.emp-home p{color:rgba(241,236,230,.84)}
+.emp-grid{display:grid;gap:2.6rem}
+.emp-opts{display:grid;gap:0;border-top:1px solid var(--rule-dk)}
+.emp-opt{padding:1.4rem 0;border-bottom:1px solid var(--rule-dk);display:grid;gap:.3rem}
+.emp-opt h3{font-size:1.6rem}
+.emp-opt .ep{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--persimmon-lt)}
+.emp-opt p{margin:0;font-size:.97rem}
+.emp-never{margin:1.4rem 0 0;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--bone)}
+.emp-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+@media (min-width:900px){.emp-grid{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:5rem;align-items:start}}
+
+/* v6 mobile nav: keep section links reachable on phones */
+@media (max-width:820px){
+ .top .wrap{flex-wrap:wrap;height:auto;padding-top:.7rem;padding-bottom:.55rem;row-gap:.35rem}
+ .top nav{flex-wrap:wrap;gap:.3rem .9rem;justify-content:flex-end}
+ .top nav a:not(.tel){display:inline;font-size:.66rem;letter-spacing:.08em}
+}
+
 </style>
 <script id="reveal-watchdog">
 (function(){
@@ -293,6 +393,8 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 <a href="#paths">How I can help</a>
 <a href="#about">About Rosa</a>
 <a href="#social-workers">Social workers</a>
+<a href="#pricing">Pricing</a>
+<a href="/employers/">Employers</a>
 <a class="tel" href="tel:+15853621958"><span class="full">(585) 362-1958</span><span class="short">Call Rosa</span></a>
 </nav>
 </div></header>
@@ -446,12 +548,55 @@ body:not(.js) .reveal-img,.reveals-complete .reveal-img{clip-path:none;transitio
 </div>
 </div></section>
 
+
+<section class="price-teaser sec" id="pricing"><div class="wrap pt-grid">
+<div class="reveal">
+<p class="founding">Founding pricing, first 10 clients</p>
+<p class="kicker">For social workers</p>
+<h2>From a free kit to <em>guidance until you're hired.</em></h2>
+<p>Whether you're starting your Florida search or bringing a career from another state, choose the level of help that fits. Every option is built around one outcome: hearing back, interviewing well, and getting hired.</p>
+<div class="pt-actions"><a class="btn" href="/social-workers/#pricing">See pricing and what's included <span class="arrow">&rarr;</span></a></div>
+</div>
+<div class="reveal d1">
+<ul class="pt-list">
+<li><b>Florida Social Work Job Search Kit</b><span>Free</span></li>
+<li><b>Florida Social Work Job List, Sarasota, Bradenton, Tampa</b><span>$19/mo</span></li>
+<li><b>Job Search Setup</b><span>$197</span></li>
+<li><b>Interview Prep</b><span>$97 / session</span></li>
+<li><b>Starter Bundle</b><span>$247</span></li>
+<li><b>VIP "Until You're Hired"</b><span>$297/mo</span></li>
+<li class="flag"><b>Florida Career Relocation Concierge</b><span>$1,997</span></li>
+</ul>
+</div>
+</div></section>
+
+
+<section class="emp-home sec" id="employers"><div class="wrap emp-grid">
+<div class="reveal">
+<p class="kicker">For employers</p>
+<h2>Open social work roles? <em>Meet candidates who are ready.</em></h2>
+<p>Social work roles that sit open cost your team coverage, overtime and continuity of care. Slow hiring and turnover keep the cycle going.</p>
+<p>I'm a feeder source of pre-screened, prepared social work candidates for hospices, home health agencies, hospitals and agencies in Sarasota, Manatee and Tampa Bay. I know what these roles ask for, because I've done the work.</p>
+<p class="emp-never">Candidates never pay placement fees.</p>
+<div class="emp-actions">
+<a class="btn persimmon" href="/employers/#inquiry">Tell Rosa who you're hiring <span class="arrow">&rarr;</span></a>
+<a class="btn line" style="color:var(--bone);border-color:var(--bone)" href="/employers/">How it works</a>
+</div>
+</div>
+<div class="emp-opts reveal d1">
+<div class="emp-opt"><h3>Per-hire placement</h3><span class="ep">From $2,500 per hire, paid only when you hire</span><p>A prepared candidate matched to your role. You pay only when you hire.</p></div>
+<div class="emp-opt"><h3>Retained candidate pipeline</h3><span class="ep">From $750/month</span><p>An ongoing flow of prepared social work candidates for teams that hire often.</p></div>
+<div class="emp-opt"><h3>Sponsored spot on the weekly job list</h3><span class="ep">From $99 per role</span><p>Put your opening in front of social workers actively searching in Sarasota, Bradenton and Tampa.</p></div>
+</div>
+</div></section>
+
 <section class="closing"><div class="wrap reveal">
 <p class="kicker">Get in touch</p>
 <h2>Have a question for Rosa?</h2>
 <div class="actions">
 <a class="btn" href="https://eldercaresarasota.com/">Help for your aging parent</a>
 <a class="btn line" href="/social-workers/">Help with your social work career</a>
+<a class="btn line" href="/employers/">Hiring social workers</a>
 <a class="btn line" href="mailto:camacho0167@gmail.com">Email Rosa</a>
 </div>
 </div></section>
